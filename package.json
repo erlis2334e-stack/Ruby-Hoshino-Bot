@@ -3,6 +3,7 @@
   "version": "2.2.0",
   "description": "WhatsApp Bot Multi Device",
   "main": "index.js",
+  "engines": { "node": ">=20 <25" },
   "type": "module",
   "directories": {
     "lib": "lib",
