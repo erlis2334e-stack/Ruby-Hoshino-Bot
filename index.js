@@ -27,8 +27,7 @@ import { EventEmitter } from 'events'
 import { attachSessionState, createMessageRetryCache } from './src/core/session-manager.js'
 import { startMonitor } from './src/core/stability-monitor.js'
 EventEmitter.defaultMaxListeners = 100
-const { proto } = (await import('@whiskeysockets/baileys')).default
-const { DisconnectReason, useMultiFileAuthState, MessageRetryMap, fetchLatestBaileysVersion, makeCacheableSignalKeyStore, jidNormalizedUser } = await import('@whiskeysockets/baileys')
+const { DisconnectReason, useMultiFileAuthState, fetchLatestBaileysVersion, makeCacheableSignalKeyStore, jidNormalizedUser } = await import('@whiskeysockets/baileys')
 import pkg from 'google-libphonenumber'
 const { PhoneNumberUtil } = pkg
 const phoneUtil = PhoneNumberUtil.getInstance()
@@ -106,7 +105,6 @@ loadDatabase()
 protoType()
 serialize()
 const { state, saveState, saveCreds } = await useMultiFileAuthState(global.Rubysessions)
-const msgRetryCounterMap = (MessageRetryMap) => { };
 const msgRetryCounterCache = createMessageRetryCache()
 const { version } = await fetchLatestBaileysVersion();
 let phoneNumber = global.botNumber
@@ -155,7 +153,6 @@ markOnlineOnConnect: true,
 generateHighQualityLinkPreview: true,
 getMessage: async (clave) => { let jid = jidNormalizedUser(clave.remoteJid); let msg = await store.loadMessage(jid, clave.id); return msg?.message || "" },
 msgRetryCounterCache,
-msgRetryCounterMap,
 defaultQueryTimeoutMs: socketCfg.defaultQueryTimeoutMs ?? 60000,
 version,
 syncFullHistory: false,
