@@ -13,22 +13,10 @@ global.botNumber = (process.env.BOT_NUMBER || '').replace(/\D/g, '')
 
 //*─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─*
 
-global.owner = [
-// <-- Número @s.whatsapp.net -->
-  ['18093519169', '⏤͟͞ू⃪ ፝͜⁞𝘿𝙞𝙤𝙣𝙚𝙞𝙗𝙞-ʳⁱᵖ ִֶ ࣪˖ ִֶָ🐇་༘', true],
-  ['573235915041', '⏤͟͞ू⃪ ፝͜𝐅ꫀl͟𝐢𝘅 o͜͡𝗳𝐜⁞་༘', true],
-  ['18096758983', '⟆⃝༉⃟⸙ ᯽ N͙e͙v͙i͙-D͙e͙v͙ ⌗⚙️࿐', true],
-  ['50248019799', 'NEOTOKIO', true],
-  ['5216671548329', 'ू⃪ ꒰˘͈ᵕ ˘͈ 𝑳𝒆𝒈𝒏𝒂-𝒄𝒉𝒂𝒏 🪽 ꒱𖦹', true],
-  ['573114910796', 'Arlette 🎀', true],
-
-// <-- Número @lid -->
-  ['122544745111646', 'Dioneibi', true],
-  ['236391074132098', 'NEOTOKIO', true],
-  ['260081845334105', 'nevi', true],
-  ['58566677377081', 'legna', true],
-  ['177266856313074', 'speed3xz', true]
-];
+const ownerNumber = (process.env.OWNER_NUMBER || '').replace(/\D/g, '');
+global.owner = ownerNumber
+  ? [[ownerNumber, process.env.OWNER_NAME || 'Creador de Atlas', true]]
+  : [];
 
 //*─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─*
 
