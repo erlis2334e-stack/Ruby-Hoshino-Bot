@@ -9,13 +9,13 @@ import moment from 'moment-timezone'
 
 //*─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─*
 
-global.botNumber = (process.env.BOT_NUMBER || '').replace(/\D/g, '') 
+global.botNumber = (process.env.BOT_NUMBER || process.env.PAIRING_NUMBER || '').replace(/\D/g, '') 
 
 //*─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─*
 
 const ownerNumber = (process.env.OWNER_NUMBER || '').replace(/\D/g, '');
 global.owner = ownerNumber
-  ? [[ownerNumber, process.env.OWNER_NAME || 'Creador de Atlas', true]]
+  ? [[ownerNumber, process.env.OWNER_NAME || process.env.CREADOR_NOMBRE || 'Creador de Atlas', true]]
   : [];
 
 //*─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─*
